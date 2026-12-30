@@ -16,9 +16,9 @@ Audited at v2.3.1 (2026-07-07), reconciled same day with the v2.3.2 merges (mult
 ## Dead code (verify then delete freely)
 
 4. 🧟 In **ReportsView**: `dailyDistribution` memo (contains a hardcoded month map `"06"→Jun, "05"→May` — never rendered), `donutChartSegments`, `averageHoursPerDay`/`distinctDaysCount`, `customStart/customEnd` state (frozen at "2026-06-01"; the `ReportFilter` type's `'custom'` preset has no UI), and `roundingActive` (no UI toggle → `getDisplayMinutes` is a pass-through; the setter is unused).
-5. 🧟 In **CalendarView**: `selectTodayWeek`/`selectYesterdayWeek` duplicates of `selectThisWeek`; `timerIntervalId` state (interval handled in the effect); scattered `dark:` class remnants from the abandoned light theme.
+5. 🧟 In **CalendarView**: `selectTodayWeek`/`selectYesterdayWeek` duplicates of `selectThisWeek`; `timerIntervalId` state (interval handled in the effect).
 6. 🧟 `handleSupabaseError` ([supabase.ts](src/lib/supabase.ts)) calls `supabase.auth.getUser()` without await and never uses it; `authInfo` is always null.
-7. 🧟 The `theme`/`onThemeToggle` props threaded into Sidebar/CalendarView — theme is hardcoded `'dark'` in providers and the toggle is `() => {}`.
+7. ✅ Fixed in v2.11.0: the dead `theme`/`onThemeToggle` pipeline is now a real light/dark toggle (see tyme-conventions).
 
 ## Stale artifacts (don't trust them; ask before deleting from git)
 
@@ -34,7 +34,7 @@ Audited at v2.3.1 (2026-07-07), reconciled same day with the v2.3.2 merges (mult
 14. ⚠️ **Entries store tag NAMES not ids** — renaming a tag would orphan entry tags (there is no rename feature today, partly because of this).
 15. ⚠️ **`project_id: ''`** (empty string, not null) is written when an entry has no project.
 16. ⚠️ **The CSP in next.config.ts is an allowlist.** New third-party scripts, fonts, or API endpoints must be added to `script-src`/`connect-src` or they're silently blocked in production. `connect-src` currently: self, `*.supabase.co` (https+wss), People API, Vercel Analytics.
-17. ⚠️ **Reports timeline card is deliberately slate-blue** (`#11171d`), replicating a Clockify screenshot — not an espresso-theme oversight.
+17. ⚠️ **Reports timeline card is deliberately slate-blue** (`timeline-*` tokens), replicating a Clockify screenshot — not an espresso-theme oversight.
 18. ⚠️ **"Billable" in the PDF equals total** — there is no billable flag; it's total hours restated. Don't invent a distinction.
 19. ⚠️ **Never `next build` while `npm run dev` runs** — shared `.next/` gets clobbered and the dev server 500s. Typecheck with `npm run lint`.
 20. ⚠️ **Claude preview tab freezes rAF** — GSAP/Lenis/Framer animation can't be visually verified in the preview browser; the page appears stuck at its initial state. Not a regression.

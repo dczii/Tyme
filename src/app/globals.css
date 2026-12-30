@@ -1,5 +1,103 @@
 @import "tailwindcss";
 
+/* ========== Theme tokens ==========
+   Dark ("Espresso") is the default; `html.light` ("Latte") overrides it. The class
+   is managed by src/lib/theme.ts and is never set on the landing page.
+   - accent is decorative (fills, borders, dots); accent-text is the readable one.
+   - muted / subtle are solid secondary text colors. Prefer them to text-body/50 and
+     below, which drops under 4.5:1.
+   - timeline-* is the deliberately slate-blue reports chart card. */
+:root {
+  --canvas: #0c0806;
+  --surface-1: #140d0a;
+  --surface-2: #1c120c;
+  --surface-3: #2a1a10;
+  --border-strong: #3e271a;
+  --border: #3d2416;
+  --border-soft: #2a1b12;
+  --accent: #dda67a;
+  --accent-text: #dda67a;
+  --accent-strong: #a66e46;
+  --accent-strong-hover: #8e5a34;
+  --on-accent: #201410;
+  --heading: #ffffff;
+  --body: #ecd0b9;
+  --muted: #a99482;
+  --subtle: #968171;
+  --danger: #f87171;
+  --success: #34d399;
+  --glow-1: #4a2b16;
+  --glow-2: #9a6a42;
+  --glow-3: #2e1d13;
+  --timeline-surface: #11171d;
+  --timeline-surface-2: #17212a;
+  --timeline-hover: #1a2530;
+  --timeline-border: #232f3b;
+  --chart-grid: #1e2933;
+  --chart-label: #7d8fa0;
+}
+
+html.light {
+  color-scheme: light;
+  --canvas: #f7f1ea;
+  --surface-1: #fffbf7;
+  --surface-2: #f3e9df;
+  --surface-3: #ecdfd2;
+  --border-strong: #cfb59d;
+  --border: #dcc7b4;
+  --border-soft: #e5d4c4;
+  --accent: #b87a49;
+  --accent-text: #7d4f28;
+  --accent-strong: #955f39;
+  --accent-strong-hover: #7d4e2c;
+  --heading: #241408;
+  --body: #43301f;
+  --muted: #6a5543;
+  --subtle: #735e4c;
+  --danger: #b91c1c;
+  --success: #05603a;
+  --glow-1: #ecd9c4;
+  --glow-2: #e3c3a0;
+  --glow-3: #efe0cf;
+  --timeline-surface: #eef2f7;
+  --timeline-surface-2: #e3e9f0;
+  --timeline-hover: #dbe4ee;
+  --timeline-border: #bccbd9;
+  --chart-grid: #d3dde7;
+  --chart-label: #51606e;
+}
+
+/* For the rare per-theme tweak a token can't express. */
+@custom-variant light (&:where(.light, .light *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border-strong: var(--border-strong);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-strong-hover: var(--accent-strong-hover);
+  --color-on-accent: var(--on-accent);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-glow-1: var(--glow-1);
+  --color-glow-2: var(--glow-2);
+  --color-glow-3: var(--glow-3);
+  --color-timeline-surface: var(--timeline-surface);
+  --color-timeline-surface-2: var(--timeline-surface-2);
+  --color-timeline-hover: var(--timeline-hover);
+  --color-timeline-border: var(--timeline-border);
+}
+
 @theme {
   /* Fonts are self-hosted via next/font (see app/layout.tsx); these vars hold the
      generated font-family stacks. Geist drives display/headings, Inter the body. */
@@ -33,6 +131,20 @@
       transform: translateX(4px);
     }
   }
+}
+
+/* Native date/time picker icons are black by default, invisible on dark inputs. */
+html:not(.light) input:is([type='date'], [type='time']) {
+  color-scheme: dark;
+}
+
+/* User-picked project color used as text. Set --project inline. The palette is tuned
+   for dark surfaces, so light mode darkens it to stay readable. */
+.text-project {
+  color: var(--project);
+}
+html.light .text-project {
+  color: color-mix(in srgb, var(--project) 55%, black);
 }
 
 /* ========== Mobile-first base resets ========== */
