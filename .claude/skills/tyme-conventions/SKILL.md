@@ -31,23 +31,29 @@ Vercel, zero-config. Two env vars in Project Settings: `NEXT_PUBLIC_SUPABASE_URL
 
 **Security headers live in [next.config.ts](next.config.ts)**: a strict CSP (script-src allows self + Vercel Analytics only, `'unsafe-eval'` dev-only for Fast Refresh; connect-src allows Supabase + People API + Analytics only), plus HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, `poweredByHeader: false`. **Adding any third-party script, font host, or API endpoint requires updating the CSP allowlist** — otherwise it works in dev tooling and silently breaks in production. `package.json` pins `postcss ^8.5.10` via `overrides` (security floor); keep it when touching deps.
 
-## Design system — "Espresso" dark theme
+## Design system — "Espresso" (dark, default) + "Latte" (light)
 
-Dark-only (`theme` is hardcoded `'dark'` in providers; the theme toggle prop on Sidebar is a no-op). All colors are **inline Tailwind arbitrary values** — there is no token file; match these exact hexes:
+App screens use **semantic tokens** defined at the top of [globals.css](src/app/globals.css): dark values on `:root`, light overrides on `html.light`. Never put a raw hex in an app component. The landing page (`/`, `src/components/landing/**`) is always dark and keeps its inline hexes.
 
-| Role | Hex |
+| Role | Classes |
 |---|---|
-| Page background | `#0c0806` |
-| Panel/card surfaces | `#140d0a`, `#130d0a`, `#1c120c`, `#1d1410` (input fill) |
-| Borders | `#3e271a` (primary), `#3d2416`, `#2a1b12`, `#321c11` |
-| Accent tan (highlights, icons, mono numerals) | `#dda67a` |
-| Accent copper (primary buttons) | `#a66e46`, hover `#8e5a34` |
-| Body text cream | `#ecd0b9` at /50–/85 opacities; white for headings |
-| Logo orange | `#E8651A` on `#1A0F0A` |
-| Danger / stop-timer | rose/red-500 family; success emerald |
+| Page background | `bg-canvas` |
+| Panels / inputs / hover + active fills | `bg-surface-1` / `bg-surface-2` / `bg-surface-3` |
+| Borders | `border-border-strong`, `border-border`, `border-border-soft` |
+| Accent fills, dots, borders (not text) | `bg-accent`, `border-accent` |
+| Accent text and icons | `text-accent-text` |
+| Primary buttons | `bg-accent-strong hover:bg-accent-strong-hover text-white` |
+| Headings / body | `text-heading`, `text-body` (down to `/70`) |
+| Secondary text / hints and placeholders | `text-muted` / `text-subtle` (not `text-body/50`, which fails contrast) |
+| Danger / success text | `text-danger` / `text-success` |
+| Neutral hover tint | `hover:bg-heading/5` (not `bg-white/5`, invisible in light) |
+| Project color as text | `text-project` + inline `--project` (darkened in light) |
+| Reports chart card | `timeline-*`, `--chart-grid`, `--chart-label` |
+
+Theme state lives in `providers.tsx` (`theme`, `toggleTheme`); storage, the pre-paint boot script and the landing exception live in [theme.ts](src/lib/theme.ts). Use the `light:` variant only for what a token can't express; never use `dark:` (it follows the OS, not the app).
 
 House styling patterns:
-- **Glassmorphism**: translucent panel + `backdrop-blur-xl` + hairline border, e.g. `bg-[#130d0a]/35 backdrop-blur-xl border border-[#3e271a]/55 rounded-2xl`.
+- **Glassmorphism**: translucent panel + `backdrop-blur-xl` + hairline border, e.g. `bg-surface-1/35 backdrop-blur-xl border border-border-strong/55 rounded-2xl`.
 - Ambient background glow: absolutely-positioned blurred color blobs (`blur-[100px]`+`animate-pulse`), always `pointer-events-none`, `aria-hidden` on landing.
 - Radii are generous: `rounded-xl`/`rounded-2xl`/`rounded-3xl`. Buttons get `cursor-pointer` explicitly.
 - Every interactive element has visible hover state; small labels are uppercase mono with `tracking-wider`.
@@ -66,7 +72,7 @@ Mobile helpers in globals.css: `.pb-safe` (safe-area inset), bottom padding on `
 ## UI libraries
 
 - **Icons:** lucide-react only.
-- **Toasts:** sonner — `<Toaster position="bottom-right" theme="dark" richColors />` is mounted once in `(app)/layout.tsx`. Pattern: `toast.success('Title', { description, duration })`; use toasts for every persistence success/failure.
+- **Toasts:** sonner — `<Toaster position="bottom-right" theme={theme} richColors />` is mounted once in `(app)/layout.tsx`. Pattern: `toast.success('Title', { description, duration })`; use toasts for every persistence success/failure.
 - **App micro-interactions:** `motion/react` (Framer) — `AnimatePresence` + `motion.div` for modals (spring `damping:25, stiffness:350`), `layoutId` for the sidebar/bottom-nav active indicator.
 - **Landing/scroll animation:** GSAP + ScrollTrigger + Lenis, NOT Framer (see `tyme-landing-animations`). Both libraries are installed; pick by context.
 - Forms are hand-rolled controlled inputs. Settings values auto-save (see `HourlyRateControl`: 500 ms debounce + "Saving/Saved" indicator); the SettingsView project manager uses explicit add/edit/delete forms with success toasts.

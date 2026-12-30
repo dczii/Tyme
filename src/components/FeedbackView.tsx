@@ -31,15 +31,15 @@ const RATING_LABELS = ['', 'Rough', 'Needs work', 'Does the job', 'Really good',
 
 // Panel chrome shared by every card on this screen
 const PANEL =
-  'bg-[#130d0a]/35 backdrop-blur-xl border border-[#3e271a]/55 rounded-2xl shadow-xl shadow-black/5';
+  'bg-surface-1/35 backdrop-blur-xl border border-border-strong/55 rounded-2xl shadow-xl shadow-black/5';
 
 const INPUT =
-  'w-full text-xs p-3 rounded-xl border border-[#3e271a] bg-[#1d1410] text-[#fcdbbd] placeholder:text-[#ecd0b9]/30 focus:border-[#dda67a] outline-none transition font-medium font-sans min-h-[44px]';
+  'w-full text-xs p-3 rounded-xl border border-border-strong bg-surface-2 text-heading placeholder:text-subtle focus:border-accent outline-none transition font-medium font-sans min-h-[44px]';
 
 // Identity fields come from the account and are not editable here. Muted and
 // non-interactive so it reads as "this is who you are", not "fill this in".
 const INPUT_READONLY =
-  'w-full text-xs p-3 rounded-xl border border-[#3e271a]/50 bg-[#140d0a]/60 text-[#ecd0b9]/60 outline-none font-medium font-sans min-h-[44px] cursor-not-allowed disabled:opacity-100';
+  'w-full text-xs p-3 rounded-xl border border-border-strong/50 bg-surface-1/60 text-muted outline-none font-medium font-sans min-h-[44px] cursor-not-allowed disabled:opacity-100';
 
 /**
  * Arrow-key navigation for a custom radio group. Native radios move selection with
@@ -179,18 +179,18 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
           transition={{ type: 'spring', damping: 25, stiffness: 350 }}
           className={`${PANEL} p-8 md:p-10 text-center w-full`}
         >
-          <div className="h-14 w-14 rounded-2xl bg-[#2d1b11] border border-[#3e271a] flex items-center justify-center mx-auto mb-5">
-            <PartyPopper className="h-7 w-7 text-[#dda67a]" />
+          <div className="h-14 w-14 rounded-2xl bg-surface-3 border border-border-strong flex items-center justify-center mx-auto mb-5">
+            <PartyPopper className="h-7 w-7 text-accent-text" />
           </div>
-          <h2 className="text-2xl font-display font-semibold text-white">Thank you</h2>
-          <p className="text-sm text-[#ecd0b9]/75 mt-2 max-w-md mx-auto">
+          <h2 className="text-2xl font-display font-semibold text-heading">Thank you</h2>
+          <p className="text-sm text-body/75 mt-2 max-w-md mx-auto">
             We&apos;ve got it. If we need to follow up, we&apos;ll reach you at{' '}
-            <span className="font-mono text-[#dda67a]">{email.trim()}</span>.
+            <span className="font-mono text-accent-text">{email.trim()}</span>.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
             <button
               onClick={resetForm}
-              className="px-4 py-2.5 text-xs rounded-xl bg-[#241610] hover:bg-[#341f17] text-[#ecd0b9] border border-[#3e271a]/50 cursor-pointer transition min-h-[44px]"
+              className="px-4 py-2.5 text-xs rounded-xl bg-surface-3 hover:bg-surface-3 text-body border border-border-strong/50 cursor-pointer transition min-h-[44px]"
             >
               Send something else
             </button>
@@ -208,8 +208,8 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
     >
       {/* Page Header */}
       <header className="shrink-0">
-        <h2 className="text-xl font-display font-semibold text-white">Send us a message</h2>
-        <p className="text-xs text-[#ecd0b9]/75 mt-1">
+        <h2 className="text-xl font-display font-semibold text-heading">Send us a message</h2>
+        <p className="text-xs text-body/75 mt-1">
           Leave a review, or tell us which features you&apos;d pay for — whichever you prefer
         </p>
       </header>
@@ -227,15 +227,15 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               className="space-y-7"
             >
               <div>
-                <h3 className="text-sm font-semibold text-white">Where we&apos;ll reply</h3>
-                <p className="text-xs text-[#ecd0b9]/60 mt-1">
+                <h3 className="text-sm font-semibold text-heading">Where we&apos;ll reply</h3>
+                <p className="text-xs text-muted mt-1">
                   Taken from your Tyme account. Change it in Settings if it&apos;s wrong.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                   <div>
                     <label
                       htmlFor="feedback-name"
-                      className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#ecd0b9]/45 mb-1.5"
+                      className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-muted mb-1.5"
                     >
                       <UserIcon className="h-3 w-3" /> Your name
                     </label>
@@ -251,7 +251,7 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
                   <div>
                     <label
                       htmlFor="feedback-email"
-                      className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#ecd0b9]/45 mb-1.5"
+                      className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-muted mb-1.5"
                     >
                       <Mail className="h-3 w-3" /> Email
                     </label>
@@ -268,10 +268,10 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               </div>
 
               <div>
-                <h3 id="feedback-kind-label" className="text-sm font-semibold text-white">
+                <h3 id="feedback-kind-label" className="text-sm font-semibold text-heading">
                   What do you want to send?
                 </h3>
-                <p className="text-xs text-[#ecd0b9]/60 mt-1">Pick one.</p>
+                <p className="text-xs text-muted mt-1">Pick one.</p>
                 <div
                   role="radiogroup"
                   aria-labelledby="feedback-kind-label"
@@ -305,26 +305,26 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
                         onClick={() => setKind(option.id)}
                         className={`text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer
                           ${selected
-                            ? 'bg-[#2d1b11]/60 border-[#5e3820] shadow-lg shadow-black/10'
-                            : 'bg-[#1d1410]/50 border-[#3e271a]/50 hover:border-[#3e271a] hover:bg-[#1d1410]'}`}
+                            ? 'bg-surface-3/60 border-border-strong shadow-lg shadow-black/10'
+                            : 'bg-surface-2/50 border-border-strong/50 hover:border-border-strong hover:bg-surface-2'}`}
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-colors duration-200
-                              ${selected ? 'bg-[#2d1b11] border-[#5e3820] text-[#dda67a]' : 'bg-[#140d0a] border-[#3e271a] text-[#ecd0b9]/40'}`}
+                              ${selected ? 'bg-surface-3 border-border-strong text-accent-text' : 'bg-surface-1 border-border-strong text-subtle'}`}
                           >
                             <Icon className="h-4.5 w-4.5" />
                           </span>
                           {selected && (
-                            <span className="h-5 w-5 rounded-full bg-[#a66e46] flex items-center justify-center">
+                            <span className="h-5 w-5 rounded-full bg-accent-strong flex items-center justify-center">
                               <Check className="h-3 w-3 text-white" strokeWidth={3} />
                             </span>
                           )}
                         </div>
-                        <span className={`block text-xs font-semibold mt-3 ${selected ? 'text-white' : 'text-[#ecd0b9]/85'}`}>
+                        <span className={`block text-xs font-semibold mt-3 ${selected ? 'text-heading' : 'text-body/85'}`}>
                           {option.title}
                         </span>
-                        <span className="block text-[11px] text-[#ecd0b9]/50 mt-1 leading-snug">
+                        <span className="block text-[11px] text-muted mt-1 leading-snug">
                           {option.body}
                         </span>
                       </button>
@@ -346,10 +346,10 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               className="space-y-6"
             >
               <div>
-                <h3 id="feedback-rating-label" className="text-sm font-semibold text-white">
+                <h3 id="feedback-rating-label" className="text-sm font-semibold text-heading">
                   How is Tyme working for you?
                 </h3>
-                <p className="text-xs text-[#ecd0b9]/60 mt-1">Pick a rating — this one is required.</p>
+                <p className="text-xs text-muted mt-1">Pick a rating — this one is required.</p>
                 <div
                   role="radiogroup"
                   aria-labelledby="feedback-rating-label"
@@ -375,22 +375,22 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
                         className="p-1.5 rounded-lg cursor-pointer transition-transform duration-150 hover:scale-110 min-h-[44px] min-w-[44px] flex items-center justify-center"
                       >
                         <Star
-                          className={`h-7 w-7 transition-colors duration-150 ${lit ? 'text-[#dda67a] fill-[#dda67a]' : 'text-[#ecd0b9]/25'}`}
+                          className={`h-7 w-7 transition-colors duration-150 ${lit ? 'text-accent fill-accent' : 'text-body/25'}`}
                         />
                       </button>
                     );
                   })}
-                  <span className="ml-3 text-[10px] font-mono uppercase tracking-wider text-[#dda67a]/80">
+                  <span className="ml-3 text-[10px] font-mono uppercase tracking-wider text-accent-text/80">
                     {RATING_LABELS[hoverRating || rating] || ''}
                   </span>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="feedback-review" className="text-sm font-semibold text-white">
+                <label htmlFor="feedback-review" className="text-sm font-semibold text-heading">
                   Anything you want to tell us?
                 </label>
-                <p className="text-xs text-[#ecd0b9]/60 mt-1">
+                <p className="text-xs text-muted mt-1">
                   What works, what annoys you, what you wish existed. Optional.
                 </p>
                 <textarea
@@ -401,7 +401,7 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
                   placeholder="The weekly grid is great, but I keep wishing I could…"
                   className={`${INPUT} mt-3 resize-y`}
                 />
-                <p className="text-[10px] font-mono text-[#ecd0b9]/35 mt-1.5 text-right">
+                <p className="text-[10px] font-mono text-subtle mt-1.5 text-right">
                   {review.length}/2000
                 </p>
               </div>
@@ -419,10 +419,10 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               className="space-y-7"
             >
               <div>
-                <h3 id="feedback-features-label" className="text-sm font-semibold text-white">
+                <h3 id="feedback-features-label" className="text-sm font-semibold text-heading">
                   Which of these would you pay for?
                 </h3>
-                <p className="text-xs text-[#ecd0b9]/60 mt-1">
+                <p className="text-xs text-muted mt-1">
                   Pick as many as you like — or describe your own below.
                 </p>
 
@@ -442,20 +442,20 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
                         onClick={() => toggleFeature(feature.id)}
                         className={`text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer min-h-[44px] flex gap-3 items-start
                           ${selected
-                            ? 'bg-[#2d1b11]/60 border-[#5e3820] shadow-lg shadow-black/10'
-                            : 'bg-[#1d1410]/50 border-[#3e271a]/50 hover:border-[#3e271a] hover:bg-[#1d1410]'}`}
+                            ? 'bg-surface-3/60 border-border-strong shadow-lg shadow-black/10'
+                            : 'bg-surface-2/50 border-border-strong/50 hover:border-border-strong hover:bg-surface-2'}`}
                       >
                         <span
                           className={`h-4.5 w-4.5 rounded-md border shrink-0 mt-0.5 flex items-center justify-center transition-colors duration-200
-                            ${selected ? 'bg-[#a66e46] border-[#a66e46]' : 'border-[#3e271a] bg-[#140d0a]'}`}
+                            ${selected ? 'bg-accent-strong border-accent-strong' : 'border-border-strong bg-surface-1'}`}
                         >
                           {selected && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
                         </span>
                         <span className="min-w-0">
-                          <span className={`block text-xs font-semibold ${selected ? 'text-white' : 'text-[#ecd0b9]/85'}`}>
+                          <span className={`block text-xs font-semibold ${selected ? 'text-heading' : 'text-body/85'}`}>
                             {feature.label}
                           </span>
-                          <span className="block text-[11px] text-[#ecd0b9]/50 mt-0.5 leading-snug">
+                          <span className="block text-[11px] text-muted mt-0.5 leading-snug">
                             {feature.description}
                           </span>
                         </span>
@@ -466,7 +466,7 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               </div>
 
               <div>
-                <label htmlFor="feedback-other" className="text-sm font-semibold text-white">
+                <label htmlFor="feedback-other" className="text-sm font-semibold text-heading">
                   Something we didn&apos;t list?
                 </label>
                 <input
@@ -480,10 +480,10 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               </div>
 
               <div>
-                <h3 id="feedback-price-label" className="text-sm font-semibold text-white">
+                <h3 id="feedback-price-label" className="text-sm font-semibold text-heading">
                   What would that be worth per month?
                 </h3>
-                <p className="text-xs text-[#ecd0b9]/60 mt-1">
+                <p className="text-xs text-muted mt-1">
                   Be honest — &ldquo;free only&rdquo; is a genuinely useful answer.
                 </p>
                 <div
@@ -504,19 +504,19 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
                         onClick={() => setPriceBand(band.id)}
                         className={`w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer min-h-[44px] flex items-center gap-3
                           ${selected
-                            ? 'bg-[#2d1b11]/60 border-[#5e3820] shadow-lg shadow-black/10'
-                            : 'bg-[#1d1410]/50 border-[#3e271a]/50 hover:border-[#3e271a] hover:bg-[#1d1410]'}`}
+                            ? 'bg-surface-3/60 border-border-strong shadow-lg shadow-black/10'
+                            : 'bg-surface-2/50 border-border-strong/50 hover:border-border-strong hover:bg-surface-2'}`}
                       >
                         <span
                           className={`h-4 w-4 rounded-full border-2 shrink-0 flex items-center justify-center transition-colors duration-200
-                            ${selected ? 'border-[#a66e46]' : 'border-[#3e271a]'}`}
+                            ${selected ? 'border-accent-strong' : 'border-border-strong'}`}
                         >
-                          {selected && <span className="h-2 w-2 rounded-full bg-[#a66e46]" />}
+                          {selected && <span className="h-2 w-2 rounded-full bg-accent-strong" />}
                         </span>
-                        <span className={`text-sm font-mono font-semibold ${selected ? 'text-white' : 'text-[#ecd0b9]/85'}`}>
+                        <span className={`text-sm font-mono font-semibold ${selected ? 'text-heading' : 'text-body/85'}`}>
                           {band.label}
                         </span>
-                        <span className="text-[11px] text-[#ecd0b9]/45 ml-auto">{band.hint}</span>
+                        <span className="text-[11px] text-muted ml-auto">{band.hint}</span>
                       </button>
                     );
                   })}
@@ -527,19 +527,19 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
         </AnimatePresence>
 
         {/* Step controls */}
-        <div className="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-[#3e271a]/40">
+        <div className="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-border-strong/40">
           <button
             type="button"
             onClick={() => setStep(1)}
             // Locked mid-send: leaving the branch would desync the in-flight payload.
             disabled={step === 1 || isSubmitting}
-            className="px-3.5 py-2.5 text-xs rounded-xl bg-[#241610] hover:bg-[#341f17] text-[#ecd0b9] border border-[#3e271a]/50 transition min-h-[44px] flex items-center gap-1.5 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#241610]"
+            className="px-3.5 py-2.5 text-xs rounded-xl bg-surface-3 hover:bg-surface-3 text-body border border-border-strong/50 transition min-h-[44px] flex items-center gap-1.5 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-surface-3"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Back
           </button>
 
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecd0b9]/35">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-subtle">
             Step {step} of 2
           </span>
 
@@ -548,7 +548,7 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               type="button"
               onClick={() => setStep(2)}
               disabled={!canAdvance}
-              className="px-4 py-2.5 text-xs rounded-xl bg-[#a66e46] text-white font-semibold hover:bg-[#8e5a34] transition min-h-[44px] flex items-center gap-1.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#a66e46]"
+              className="px-4 py-2.5 text-xs rounded-xl bg-accent-strong text-white font-semibold hover:bg-accent-strong-hover transition min-h-[44px] flex items-center gap-1.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-accent-strong"
               title={kind === '' ? 'Choose what you want to send' : undefined}
             >
               Next
@@ -559,7 +559,7 @@ export default function FeedbackView({ user, onSubmitFeedback }: FeedbackViewPro
               type="button"
               onClick={handleSubmit}
               disabled={!canSubmit || isSubmitting}
-              className="px-4 py-2.5 text-xs rounded-xl bg-[#a66e46] text-white font-semibold hover:bg-[#8e5a34] transition min-h-[44px] flex items-center gap-1.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[#a66e46]"
+              className="px-4 py-2.5 text-xs rounded-xl bg-accent-strong text-white font-semibold hover:bg-accent-strong-hover transition min-h-[44px] flex items-center gap-1.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-accent-strong"
               title={
                 canSubmit
                   ? undefined

@@ -3,6 +3,33 @@
 All notable changes to Tyme are documented here. Versions match the
 `version` field in `package.json` (shown live in the app's sidebar footer).
 
+## [2.11.0] — 2026-12-30
+
+### Added
+
+- **Light theme.** A Sun/Moon button in the sidebar and an Appearance switch in
+  Settings swap the app between the dark "Espresso" theme and a new light "Latte"
+  theme. On phones the switch is in Settings. It covers sign-in, calendar, reports
+  (including the date range picker), settings and feedback.
+- The choice is saved on the device and applied before the first paint, so a reload
+  never flashes the other theme. Dark stays the default, and the landing page is
+  always dark.
+
+### Changed
+
+- **App colors are now semantic tokens** in `globals.css` (`bg-surface-1`,
+  `text-muted`, `border-border-strong`, …) instead of inline hex values. PDF, CSV and
+  print output are unchanged.
+- **Faint text is easier to read in dark mode too.** Labels, hints and placeholders
+  that sat at 25–60% opacity now use solid colors.
+
+### Fixed
+
+- Calendar entry blocks and grid lines no longer follow the operating system's
+  light/dark setting. Leftover `dark:` classes made entry blocks white inside the dark
+  app on devices set to light mode.
+- Date and time inputs show their picker icons in dark mode instead of black on black.
+
 ## [2.10.3] — 2026-11-10
 
 ### Fixed

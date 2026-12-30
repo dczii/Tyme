@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useLayoutEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { toast } from 'sonner';
 import { TimeEntry, Project, Tag, UserProfile, FeedbackDraft } from '@/types';
 import {
@@ -21,7 +22,11 @@ import {
   fetchGoogleContacts,
   GoogleContact,
 } from '@/lib/supabase';
+import { applyTheme, readStoredTheme, storeTheme, type Theme } from '@/lib/theme';
 import { User } from '@supabase/supabase-js';
+
+// useLayoutEffect warns during SSR; on the server neither effect runs anyway.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 type LogoStyle = 'classic' | 'minimalist' | 'hourglass';
 
@@ -33,7 +38,8 @@ interface TymeContextValue {
   handleLogout: () => Promise<void>;
 
   // Visual settings
-  theme: 'dark';
+  theme: Theme;
+  toggleTheme: () => void;
   logoStyle: LogoStyle;
   saveLogoStyle: (style: LogoStyle) => Promise<void>;
   workdayTargetHours: number;
@@ -80,7 +86,27 @@ export function TymeProvider({ children }: { children: React.ReactNode }) {
   const [workdayTargetHours, setWorkdayTargetHours] = useState<number>(8);
   const [hourlyRate, setHourlyRate] = useState<number>(1);
 
-  const theme = 'dark' as const;
+  // null until localStorage has been read, so hydration never strips the class the
+  // boot script put on <html>.
+  const pathname = usePathname();
+  const [storedTheme, setStoredTheme] = useState<Theme | null>(null);
+  const theme: Theme = storedTheme ?? 'dark';
+
+  useIsomorphicLayoutEffect(() => {
+    setStoredTheme(readStoredTheme());
+  }, []);
+
+  // Layout effect: moving between the always-dark landing page and the app has to
+  // switch before the new screen paints.
+  useIsomorphicLayoutEffect(() => {
+    if (storedTheme) applyTheme(storedTheme, pathname);
+  }, [storedTheme, pathname]);
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    storeTheme(next);
+    setStoredTheme(next);
+  };
 
   // Subscribed States
   const [projects, setProjects] = useState<Project[]>([]);
@@ -324,6 +350,7 @@ export function TymeProvider({ children }: { children: React.ReactNode }) {
     handleLogin,
     handleLogout,
     theme,
+    toggleTheme,
     logoStyle,
     saveLogoStyle,
     workdayTargetHours,

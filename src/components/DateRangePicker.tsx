@@ -193,7 +193,7 @@ export default function DateRangePicker({
     return (
       <div className={className}>
         <div className='h-7 flex items-center justify-center'>
-          <span className='text-[11px] font-mono font-bold uppercase tracking-wider text-[#ecd0b9]/80'>
+          <span className='text-[11px] font-mono font-bold uppercase tracking-wider text-body/80'>
             {MONTH_NAMES[monthDate.getMonth()]} {monthDate.getFullYear()}
           </span>
         </div>
@@ -202,7 +202,7 @@ export default function DateRangePicker({
           {WEEKDAY_INITIALS.map((initial, idx) => (
             <div
               key={idx}
-              className='h-6 flex items-center justify-center text-[10px] font-mono font-bold text-[#ecd0b9]/35'
+              className='h-6 flex items-center justify-center text-[10px] font-mono font-bold text-subtle'
             >
               {initial}
             </div>
@@ -230,9 +230,9 @@ export default function DateRangePicker({
                 aria-pressed={isEdge || !!inRange}
                 className={[
                   "h-8 w-full text-[11px] font-mono font-semibold cursor-pointer transition-colors relative",
-                  inRange ? "bg-[#a66e46]/18 text-white" : "",
-                  isEdge ? "bg-[#a66e46] text-white" : "",
-                  !isEdge && !inRange ? "text-[#ecd0b9]/70 hover:bg-white/5 hover:text-white" : "",
+                  inRange ? "bg-accent-strong/18 text-heading" : "",
+                  isEdge ? "bg-accent-strong text-white" : "",
+                  !isEdge && !inRange ? "text-body/70 hover:bg-heading/5 hover:text-heading" : "",
                   isStart && previewEnd && previewEnd !== previewStart ? "rounded-l-lg" : "",
                   isEnd && previewStart !== previewEnd ? "rounded-r-lg" : "",
                   isEdge && previewStart === previewEnd ? "rounded-lg" : "",
@@ -243,7 +243,7 @@ export default function DateRangePicker({
               >
                 {day.getDate()}
                 {isToday && !isEdge && (
-                  <span className='absolute bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-[#dda67a]' />
+                  <span className='absolute bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-accent' />
                 )}
               </button>
             );
@@ -261,17 +261,17 @@ export default function DateRangePicker({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup='dialog'
         aria-expanded={open}
-        className='flex items-center gap-2.5 rounded-xl border border-[#2d3a46] bg-[#11171d] hover:bg-[#1a2530] px-3 py-2 text-left cursor-pointer transition outline-none focus-visible:ring-2 focus-visible:ring-[#a66e46]/70 min-h-[44px]'
+        className='flex items-center gap-2.5 rounded-xl border border-timeline-border bg-timeline-surface hover:bg-timeline-hover px-3 py-2 text-left cursor-pointer transition outline-none focus-visible:ring-2 focus-visible:ring-accent-strong/70 min-h-[44px]'
       >
-        <CalendarDays className='h-4 w-4 shrink-0 text-[#dda67a]' />
+        <CalendarDays className='h-4 w-4 shrink-0 text-accent-text' />
         <span className='flex flex-col leading-tight'>
-          <span className='text-xs font-bold text-white whitespace-nowrap'>{triggerLabel}</span>
-          <span className='text-[10px] font-mono uppercase tracking-wider text-[#ecd0b9]/45'>
+          <span className='text-xs font-bold text-heading whitespace-nowrap'>{triggerLabel}</span>
+          <span className='text-[10px] font-mono uppercase tracking-wider text-muted'>
             {triggerMeta}
           </span>
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-[#ecd0b9]/50 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -287,12 +287,12 @@ export default function DateRangePicker({
             transition={
               reduceMotion ? { duration: 0.12 } : { type: "spring", damping: 25, stiffness: 350 }
             }
-            className='absolute right-0 z-50 mt-2 w-[min(92vw,44rem)] origin-top-right rounded-2xl border border-[#3e271a]/70 bg-[#130d0a]/95 backdrop-blur-xl shadow-2xl shadow-black/50 overflow-hidden'
+            className='absolute right-0 z-50 mt-2 w-[min(92vw,44rem)] origin-top-right rounded-2xl border border-border-strong/70 bg-surface-1/95 backdrop-blur-xl shadow-2xl shadow-black/50 overflow-hidden'
           >
             <div className='flex flex-col sm:flex-row'>
               {/* Presets */}
-              <div className='sm:w-40 sm:shrink-0 border-b sm:border-b-0 sm:border-r border-[#3e271a]/55 p-2'>
-                <p className='hidden sm:block px-2 pt-1 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#ecd0b9]/40'>
+              <div className='sm:w-40 sm:shrink-0 border-b sm:border-b-0 sm:border-r border-border-strong/55 p-2'>
+                <p className='hidden sm:block px-2 pt-1 pb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-subtle'>
                   Quick ranges
                 </p>
                 <div className='flex sm:flex-col gap-1 overflow-x-auto sm:overflow-visible'>
@@ -305,8 +305,8 @@ export default function DateRangePicker({
                         onClick={() => handlePresetClick(option.value)}
                         className={`shrink-0 sm:w-full text-left whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer transition ${
                           isActive
-                            ? "bg-[#a66e46] text-white"
-                            : "text-[#ecd0b9]/70 hover:bg-white/5 hover:text-white"
+                            ? "bg-accent-strong text-white"
+                            : "text-body/70 hover:bg-heading/5 hover:text-heading"
                         }`}
                       >
                         {option.label}
@@ -327,11 +327,11 @@ export default function DateRangePicker({
                       )
                     }
                     aria-label='Previous month'
-                    className='h-8 w-8 flex items-center justify-center rounded-lg text-[#ecd0b9]/60 hover:bg-white/5 hover:text-white cursor-pointer transition'
+                    className='h-8 w-8 flex items-center justify-center rounded-lg text-muted hover:bg-heading/5 hover:text-heading cursor-pointer transition'
                   >
                     <ChevronLeft className='h-4 w-4' />
                   </button>
-                  <span className='text-[10px] font-mono font-bold uppercase tracking-wider text-[#ecd0b9]/40'>
+                  <span className='text-[10px] font-mono font-bold uppercase tracking-wider text-subtle'>
                     Custom range
                   </span>
                   <button
@@ -342,7 +342,7 @@ export default function DateRangePicker({
                       )
                     }
                     aria-label='Next month'
-                    className='h-8 w-8 flex items-center justify-center rounded-lg text-[#ecd0b9]/60 hover:bg-white/5 hover:text-white cursor-pointer transition'
+                    className='h-8 w-8 flex items-center justify-center rounded-lg text-muted hover:bg-heading/5 hover:text-heading cursor-pointer transition'
                   >
                     <ChevronRight className='h-4 w-4' />
                   </button>
@@ -353,10 +353,10 @@ export default function DateRangePicker({
                   {renderMonth(1, "hidden md:block flex-1 min-w-0")}
                 </div>
 
-                <div className='mt-3 pt-3 border-t border-[#3e271a]/55 flex items-center justify-between gap-3'>
+                <div className='mt-3 pt-3 border-t border-border-strong/55 flex items-center justify-between gap-3'>
                   <div className='min-w-0'>
-                    <p className='text-xs font-semibold text-white truncate'>{draftLabel}</p>
-                    <p className='text-[10px] font-mono uppercase tracking-wider text-[#ecd0b9]/45'>
+                    <p className='text-xs font-semibold text-heading truncate'>{draftLabel}</p>
+                    <p className='text-[10px] font-mono uppercase tracking-wider text-muted'>
                       {draftStart
                         ? draftEnd
                           ? `${draftDays} days selected`
@@ -368,7 +368,7 @@ export default function DateRangePicker({
                     <button
                       type='button'
                       onClick={() => setOpen(false)}
-                      className='px-3 py-2 rounded-xl text-xs font-semibold text-[#ecd0b9]/70 hover:bg-white/5 hover:text-white cursor-pointer transition'
+                      className='px-3 py-2 rounded-xl text-xs font-semibold text-body/70 hover:bg-heading/5 hover:text-heading cursor-pointer transition'
                     >
                       Cancel
                     </button>
@@ -376,7 +376,7 @@ export default function DateRangePicker({
                       type='button'
                       onClick={handleApply}
                       disabled={!draftStart}
-                      className='px-4 py-2 rounded-xl text-xs font-semibold bg-[#a66e46] text-white hover:bg-[#8e5a34] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition'
+                      className='px-4 py-2 rounded-xl text-xs font-semibold bg-accent-strong text-white hover:bg-accent-strong-hover disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition'
                     >
                       Apply
                     </button>

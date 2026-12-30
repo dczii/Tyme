@@ -7,13 +7,13 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react';
 type Tone = 'error' | 'success';
 
 const TONE_STYLES: Record<Tone, string> = {
-  error: 'bg-red-950/45 border-red-500/25 text-red-300',
-  success: 'bg-emerald-950/40 border-emerald-500/25 text-emerald-200',
+  error: 'bg-red-950/45 border-red-500/25 text-red-300 light:bg-red-50 light:border-red-300 light:text-red-800',
+  success: 'bg-emerald-950/40 border-emerald-500/25 text-emerald-200 light:bg-emerald-50 light:border-emerald-300 light:text-emerald-900',
 };
 
 const TONE_ICON_COLOR: Record<Tone, string> = {
-  error: 'text-red-400',
-  success: 'text-emerald-400',
+  error: 'text-red-400 light:text-red-700',
+  success: 'text-emerald-400 light:text-emerald-700',
 };
 
 interface AuthBannerProps {

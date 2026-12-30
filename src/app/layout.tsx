@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Inter, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { TymeProvider } from './providers';
+import { THEME_BOOT_SCRIPT, THEME_COLORS } from '@/lib/theme';
 import { SITE_URL, structuredData } from '@/lib/seo';
 import './globals.css';
 
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0c0806',
+  themeColor: THEME_COLORS.dark,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -79,8 +80,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${geist.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="bg-[#0c0806] text-slate-200 font-sans antialiased">
+      <head>
+        {/* Must run before first paint, or a light-theme user sees a dark flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
+      <body className="bg-canvas text-slate-200 font-sans antialiased">
         <TymeProvider>{children}</TymeProvider>
         <Analytics />
         {structuredData.map((schema, index) => (
