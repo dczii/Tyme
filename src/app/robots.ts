@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      // The app routes live behind Google auth and share the marketing metadata,
+      // The app routes live behind sign-in and share the marketing metadata,
       // so keep them out of the index.
       disallow: ['/calendar', '/reports', '/settings'],
     },

@@ -36,8 +36,8 @@ const NAV_LINKS = [
 const steps = [
   {
     icon: LogIn,
-    title: "Sign in with Google",
-    description: "One click, no passwords. Your workspace syncs instantly across devices.",
+    title: "Sign in your way",
+    description: "Use Google or your email and a password. Your workspace syncs instantly across devices.",
   },
   {
     icon: MousePointerClick,
@@ -86,8 +86,8 @@ export default function Home() {
 
             {/* ===== Header =====
           Sticky, blurred top bar: brand on the left, anchor nav in the middle,
-          and the "Sign in with Google" action pinned top-right. */}
-            <SectionComment label='HEADER - sticky nav + Google sign-in (top right)' />
+          and the login / go-to-app action pinned top-right. */}
+            <SectionComment label='HEADER - sticky nav + sign-in (top right)' />
             <header className='sticky top-0 z-30 border-b border-[#3e271a]/40 bg-[#0c0806]/70 backdrop-blur-xl'>
               <div className='mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8'>
                 <Link href='/' className='flex items-center gap-2.5' aria-label='Tyme home'>
@@ -123,7 +123,7 @@ export default function Home() {
             tilt, parallax accent cards float in, and the colored time-entry blocks
             stagger in. The heading copy and calendar grid are plain markup, so they
             stay in the initial HTML for SEO. */}
-              <SectionComment label='HERO (section 1) - calendar showcase, GSAP on-load entrance + Google sign-in CTA' />
+              <SectionComment label='HERO (section 1) - calendar showcase, GSAP on-load entrance + sign-up CTA' />
               <AppShowcase />
 
               {/* ===== Features (section 2) =====

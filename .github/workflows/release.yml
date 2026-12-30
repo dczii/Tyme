@@ -1,0 +1,51 @@
+name: Release
+
+# Publishes tag vX.Y.Z and a GitHub release when main carries a package.json version
+# that has not been released yet. Notes come from CHANGELOG.md and cover every version
+# since the last release. Safe to rerun: an already released version is a no-op.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One at a time, so two quick pushes can't both try to publish the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish release
+    # A manual run can be started from any branch; only main is ever released.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build release notes
+        id: notes
+        run: |
+          RELEASED_TAGS="$(gh release list --limit 1000 --exclude-drafts --json tagName --jq '.[].tagName')"
+          export RELEASED_TAGS
+          node .github/scripts/release-notes.mjs "$RUNNER_TEMP/notes.md"
+
+      # Creates the tag on this commit. If the tag already exists without a release,
+      # the release is attached to that tag instead.
+      - name: Create tag and release
+        if: steps.notes.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.notes.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "Tyme $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"

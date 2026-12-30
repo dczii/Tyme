@@ -11,7 +11,7 @@ import Reveal from './Reveal';
 const INCLUDED = [
   'Unlimited projects, tags, and time entries',
   'Filterable reports with branded PDF + CSV export',
-  'Real-time sync and secure Google sign-in',
+  'Real-time sync and secure sign-in with Google or email',
 ];
 
 // One shared stagger step (≤0.08s) so every row enters just behind the one above it.

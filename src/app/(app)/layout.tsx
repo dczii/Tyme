@@ -42,7 +42,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Lock behind official Google OAuth
+  // Lock behind Supabase Auth (Google or email+password)
   if (!user) {
     return <LoginScreen onLoginSuccess={handleLogin} />;
   }
