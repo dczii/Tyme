@@ -57,10 +57,10 @@ export const productFeatures: ProductFeature[] = [
   },
   {
     icon: 'ShieldCheck',
-    title: 'Secure Google sign-in & sync',
+    title: 'Secure sign-in & sync',
     description:
-      'Sign in with Google — no passwords — and sync in real time on Supabase with Row Level Security.',
-    feature: 'Google OAuth sign-in with real-time Supabase sync and Row Level Security',
+      'Sign in with Google or with email and password, and sync in real time on Supabase with Row Level Security.',
+    feature: 'Google or email and password sign-in with real-time Supabase sync and Row Level Security',
   },
 ];
 
@@ -99,7 +99,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Is my time tracking data secure in Tyme?',
     answer:
-      "Tyme runs on Supabase PostgreSQL with Row Level Security policies that isolate each user's data at the database level, and authenticates with Google OAuth rather than home-rolled passwords.",
+      "Tyme runs on Supabase PostgreSQL with Row Level Security policies that isolate each user's data at the database level, and handles sign-in through Supabase Auth, with Google or with email and password.",
   },
 ];
 

@@ -3,6 +3,15 @@
 All notable changes to Tyme are documented here. Versions match the
 `version` field in `package.json` (shown live in the app's sidebar footer).
 
+## [2.10.4] — 2026-12-30
+
+### Fixed
+
+- **Sign-in copy now matches the app.** The landing page, FAQ, structured data and
+  `/llms.txt` said sign-in was Google-only with no passwords, but email and password
+  sign-up is supported too. They now say you can sign in with Google or with email
+  and password, and that Supabase Auth handles sign-in.
+
 ## [2.10.3] — 2026-11-10
 
 ### Fixed
