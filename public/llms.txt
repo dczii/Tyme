@@ -4,7 +4,7 @@
 
 ## What Tyme is for
 
-Anyone who wants to know where their time goes uses Tyme to record exactly how long they spend on each project, task, and activity, then turn those hours into a clean time log. Sign-in is via Google OAuth (no passwords) and all data syncs in real time on Supabase with Row Level Security, so each account's data is isolated at the database level. Billing features like an hourly rate are optional, so you can track time whether or not you invoice.
+Anyone who wants to know where their time goes uses Tyme to record exactly how long they spend on each project, task, and activity, then turn those hours into a clean time log. People can sign in with Google or with email and password, and all data syncs in real time on Supabase with Row Level Security, so each account's data is isolated at the database level. Billing features like an hourly rate are optional, so you can track time whether or not you invoice.
 
 ## Key features
 
@@ -13,12 +13,12 @@ Anyone who wants to know where their time goes uses Tyme to record exactly how l
 - Filterable reports: filter hours by project, tag, search query, and date range; compare against a daily target.
 - Branded PDF and CSV time logs: generate a shareable PDF time log to keep or attach to an invoice, or export CSV for spreadsheets.
 - Targets and optional billing rate: set daily target hours, and add an hourly rate if you bill to see hours, progress, and earnings.
-- Secure Google sign-in and sync: one-click Google OAuth, real-time Supabase sync, and Row Level Security.
+- Secure sign-in and sync: sign in with Google or with email and password, real-time Supabase sync, and Row Level Security.
 - Google Contacts integration: sync client references from Google Contacts via the People API.
 
 ## At a glance
 
-- 1-click Google sign-in — no passwords.
+- 1-click Google sign-in, or sign in with email and password.
 - 2 export formats — branded PDF and CSV time logs.
 - 7-day week view — a full week on one screen.
 - $0 — free forever.
@@ -29,7 +29,7 @@ Anyone who tracks their time: freelancers and consultants billing clients, emplo
 
 ## Pricing
 
-Free forever — $0, no credit card and no trial clock. Includes unlimited projects, tags, and time entries; filterable reports with branded PDF + CSV export; and real-time sync with secure Google sign-in.
+Free forever — $0, no credit card and no trial clock. Includes unlimited projects, tags, and time entries; filterable reports with branded PDF + CSV export; and real-time sync with secure sign-in using Google or email and password.
 
 ## FAQ
 
@@ -49,7 +49,7 @@ Q: Can I export my time tracking data as a report or time log?
 A: Yes. Tyme builds branded PDF time logs you can share, attach to an invoice, or keep for your records, and also supports CSV export.
 
 Q: Is my time tracking data secure in Tyme?
-A: Yes. Tyme runs on Supabase PostgreSQL with Row Level Security policies that isolate each user's data, and authenticates with Google OAuth rather than passwords.
+A: Yes. Tyme runs on Supabase PostgreSQL with Row Level Security policies that isolate each user's data, and handles sign-in through Supabase Auth, with Google or with email and password.
 
 ## Links
 
