@@ -22,6 +22,7 @@ TypeScript is `strict: true`, path alias `@/* → ./src/*`, `scripts/` excluded 
 
 1. Bump the patch (or minor for features) version in package.json as part of your change.
 2. Commit message: imperative summary + `, bump version to X.Y.Z` — e.g. `Trim PDF report: drop redundant ledger + percentage column, MM/DD chart dates, bump to 2.3.1`.
+3. Add a matching `## [X.Y.Z] — YYYY-MM-DD` section to CHANGELOG.md in the same change. On every push to `main`, [release.yml](.github/workflows/release.yml) tags an unreleased version and publishes a GitHub release from that section; it fails if the section is missing.
 
 Single `main` branch on `github.com/dczii/Tyme`; occasional feature branches merged via PR (`nextjs-migration`).
 
